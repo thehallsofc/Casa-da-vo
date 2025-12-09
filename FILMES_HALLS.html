@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabela - Casa da Vo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #ff6b6b;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin: auto;
+      width: 80%;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      font-size: 16px;
+    }
+
+    th {
+      background-color: #ffb3b3;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #43a047;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1> Quem vai dormir na casa da vo?</h1>
+
+  <table>
+    <tr>
+      <th>Nome</th>
+      <th>Vai dormir?</th>
+    </tr>
+
+    <tr>
+      <td>João</td>
+      <td><input type="checkbox" class="pessoa" value="João"></td>
+    </tr>
+    <tr>
+      <td>Maria</td>
+      <td><input type="checkbox" class="pessoa" value="Maria"></td>
+    </tr>
+    <tr>
+      <td>Pedro</td>
+      <td><input type="checkbox" class="pessoa" value="Pedro"></td>
+    </tr>
+    <tr>
+      <td>Ana</td>
+      <td><input type="checkbox" class="pessoa" value="Ana"></td>
+    </tr>
+  </table>
+
+  <button onclick="mostrarResultado()">Mostrar quem vai dormir</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function mostrarResultado() {
+      const selecionados = document.querySelectorAll(".pessoa:checked");
+      let lista = [];
+
+      selecionados.forEach((item) => {
+        lista.push(item.value);
+      });
+
+      if (lista.length === 0) {
+        document.getElementById("resultado").innerText =
+          "Ninguém foi selecionado!";
+      } else {
+        document.getElementById("resultado").innerText =
+          "Vai dormir na casa da vó: " + lista.join(", ");
+      }
+    }
+  </script>
+
+</body>
+</html>
